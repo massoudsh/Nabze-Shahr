@@ -254,6 +254,61 @@ async function initDemoContent() {
 
 initDemoContent();
 
+// کارگاه قابلیت‌های برگرفته از رقبا
+const capTabs = [...document.querySelectorAll('[role="tab"][data-cap]')];
+const capPanels = new Map(
+  capTabs.map((tab) => [tab.dataset.cap, document.getElementById(tab.getAttribute("aria-controls"))])
+);
+
+function selectCapability(tab) {
+  const panel = capPanels.get(tab.dataset.cap);
+  if (!panel) return;
+
+  capTabs.forEach((item) => {
+    const selected = item === tab;
+    item.setAttribute("aria-selected", String(selected));
+    item.tabIndex = selected ? 0 : -1;
+  });
+
+  capPanels.forEach((item, key) => {
+    if (item) item.hidden = key !== tab.dataset.cap;
+  });
+
+  announce(`قابلیت «${tab.textContent.trim()}» نمایش داده شد.`);
+}
+
+capTabs.forEach((tab, index) => {
+  tab.addEventListener("click", () => selectCapability(tab));
+
+  // Arrow navigation across the tab list, mirrored for RTL.
+  tab.addEventListener("keydown", (event) => {
+    const last = capTabs.length - 1;
+    let nextIndex = null;
+
+    switch (event.key) {
+      case "ArrowRight":
+        nextIndex = index === 0 ? last : index - 1;
+        break;
+      case "ArrowLeft":
+        nextIndex = index === last ? 0 : index + 1;
+        break;
+      case "Home":
+        nextIndex = 0;
+        break;
+      case "End":
+        nextIndex = last;
+        break;
+      default:
+        return;
+    }
+
+    event.preventDefault();
+    const next = capTabs[nextIndex];
+    selectCapability(next);
+    next.focus();
+  });
+});
+
 // فرم درخواست دمو
 const leadForm = document.getElementById("leadForm");
 

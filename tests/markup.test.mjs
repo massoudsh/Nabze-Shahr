@@ -77,9 +77,23 @@ test("the period selector exposes pressed-toggle semantics", () => {
 test("the scenario radiogroup has a roving tabindex", () => {
   const options = [...html.matchAll(/<button[^>]*data-scenario="([^"]+)"[^>]*>/g)];
   assert.equal(options.length, 3);
-  assert.equal((html.match(/tabindex="0"/g) ?? []).length, 1);
-  assert.equal((html.match(/tabindex="-1"/g) ?? []).length >= 2, true);
+
+  // Scope the roving-tabindex check to the radiogroup: other widgets
+  // (e.g. the capability tablist) legitimately keep their own roving tabindex.
+  const rovingZero = options.filter(([tag]) => tag.includes('tabindex="0"')).length;
+  const rovingMinusOne = options.filter(([tag]) => tag.includes('tabindex="-1"')).length;
+  assert.equal(rovingZero, 1);
+  assert.equal(rovingMinusOne, 2);
   assert.match(html, /role="radiogroup"/);
+});
+
+test("the capability tablist also uses a single roving tabindex", () => {
+  const tabs = [...html.matchAll(/<button[^>]*role="tab"[^>]*data-cap="([^"]+)"[^>]*>/g)];
+  assert.equal(tabs.length, 5);
+  assert.equal(tabs.filter(([tag]) => tag.includes('tabindex="0"')).length, 1);
+  assert.equal(tabs.filter(([tag]) => tag.includes('tabindex="-1"')).length, 4);
+  assert.equal(tabs.filter(([tag]) => tag.includes('aria-selected="true"')).length, 1);
+  assert.equal((html.match(/role="tabpanel"/g) ?? []).length, 5);
 });
 
 test("small muted text meets the 4.5:1 contrast requirement", () => {
