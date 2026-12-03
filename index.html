@@ -262,6 +262,7 @@
             <strong id="scenarioScope">منطقه ۶ · ساعات اوج تردد</strong>
           </div>
           <p class="scenario-hint">برای تحلیل عملیاتی، داده‌های محلی و محدودیت‌های اجرایی هر شهر به سناریو افزوده می‌شود.</p>
+          <a class="btn btn-secondary" href="#decision-pilot">ساخت یک سناریو و دریافت گزارش</a>
         </div>
         <div class="impact-panel">
           <div class="impact-panel-header">
@@ -278,6 +279,52 @@
           </div>
           <div class="impact-decision"><span>جمع‌بندی تصمیم</span><strong id="decisionValue">قابل بررسی برای اجرای آزمایشی</strong></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Guided municipal pilot -->
+  <section id="decision-pilot" class="section" aria-labelledby="pilotTitle">
+    <div class="container">
+      <span class="section-tag">کارگاه تصمیم‌گیری · نمونه نمایشی</span>
+      <h2 id="pilotTitle">از تغییر برنامه‌ی اتوبوس تا گزارش تصمیم</h2>
+      <p class="section-lead">یک محدوده را در کریدور نمونه انتخاب کنید، تعداد سرویس‌های اوج را تغییر دهید و اثر و هزینه‌ی آن را مقایسه کنید. این مدل آموزشی است، نه پیش‌بینی عملیاتی.</p>
+      <p id="pilotLoading">برای اجرای کارگاه، جاوااسکریپت و سرو شدن صفحه از طریق HTTP لازم است.</p>
+      <div id="pilotApp" hidden>
+        <div class="pilot-grid">
+          <div class="pilot-card">
+            <h3>۱. محدوده و پیشنهاد</h3>
+            <p>نقشه شماتیک است؛ موقعیت واقعی را نمایش نمی‌دهد.</p>
+            <div class="pilot-map" role="group" aria-label="انتخاب محدوده در نقشه کریدور نمونه">
+              <button type="button" data-pilot-zone="west" aria-pressed="false">غرب</button>
+              <button type="button" data-pilot-zone="center" aria-pressed="true">مرکز</button>
+              <button type="button" data-pilot-zone="east" aria-pressed="false">شرق</button>
+            </div>
+            <label for="pilotTrips">سرویس اضافه در هر بازه‌ی اوج: <output id="pilotTripCount" for="pilotTrips">۲</output></label>
+            <input id="pilotTrips" type="range" min="0" max="6" value="2" aria-describedby="pilotTripHint">
+            <small id="pilotTripHint">از صفر تا شش سرویس؛ فقط برای محدوده‌ی انتخابی.</small>
+          </div>
+          <div class="pilot-card">
+            <h3>۲. مقایسه و گزارش</h3>
+            <article id="pilotBrief" aria-labelledby="pilotBriefTitle">
+              <h4 id="pilotBriefTitle">گزارش تصمیم · کریدور نمونه</h4>
+              <p id="pilotBriefContext"></p>
+              <table class="pilot-table">
+                <caption id="pilotTableCaption">مقایسه وضعیت پایه و پیشنهادی</caption>
+                <thead><tr><th scope="col">شاخص</th><th scope="col">پایه</th><th scope="col">پیشنهاد</th><th scope="col">تغییر</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">میانگین زمان سفر (دقیقه)</th><td id="pilotBaseTime"></td><td id="pilotProposedTime"></td><td id="pilotTimeChange"></td></tr>
+                  <tr><th scope="row">هزینه‌ی افزوده در اوج (تومان)</th><td>۰</td><td id="pilotProposedCost"></td><td id="pilotCostChange"></td></tr>
+                </tbody>
+              </table>
+              <p id="pilotMethod"></p>
+              <p>پرسش پیش از اجرا: آیا ناوگان و راننده‌ی کافی در بازه‌ی اوج موجود است؟ مدل، ظرفیت، جابه‌جایی تقاضا یا اثر بر محدوده‌های دیگر را محاسبه نمی‌کند.</p>
+            </article>
+            <button type="button" id="pilotPrint" class="btn btn-secondary">چاپ / ذخیره‌ی گزارش</button>
+            <p id="pilotImpactStatus" class="sr-only" role="status"></p>
+          </div>
+        </div>
+        <div id="pilotExtensions" class="pilot-grid" hidden></div>
       </div>
     </div>
   </section>
@@ -874,5 +921,6 @@
 <p class="sr-only" id="demoStatus" role="status" aria-live="polite"></p>
 
 <script src="assets/js/script.js" type="module"></script>
+<script src="assets/js/pilot.js" type="module"></script>
 </body>
 </html>
