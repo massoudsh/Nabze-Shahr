@@ -571,7 +571,9 @@ button, input { font: inherit; }
 .pilot-table caption { color: var(--text-muted); text-align: start; }
 .pilot-table th, .pilot-table td { border-bottom: 1px solid var(--border-strong); padding: 5px 3px; text-align: start; }
 .pilot-actions { display: flex; flex-wrap: wrap; gap: 8px; }
-.pilot-mapping { display: grid; gap: 8px; }
+.pilot-mapping, .pilot-review-details { display: grid; gap: 8px; }
+.pilot-card a { color: var(--accent-strong); text-decoration: underline; }
+.pilot-card summary { cursor: pointer; }
 .pilot-mapping select { width: 100%; }
 
 @media print {

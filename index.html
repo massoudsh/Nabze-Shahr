@@ -352,6 +352,32 @@
               <button type="button" class="btn btn-secondary" id="pilotReset" disabled>بازگشت به داده‌ی نمونه</button>
             </div>
           </div>
+          <div class="pilot-card">
+            <h3>۴. نسخه‌ها و بازبینی آزمایشی</h3>
+            <p>نسخه‌ها و یادداشت‌ها فقط در همین مرورگر می‌مانند. نقش‌ها نمایشی‌اند؛ حساب کاربری یا تأیید رسمی وجود ندارد. اطلاعات محرمانه وارد نکنید.</p>
+            <div class="pilot-actions">
+              <button type="button" class="btn btn-secondary" id="pilotSave">ذخیره‌ی پیشنهاد به‌عنوان نسخه‌ی جدید</button>
+              <button type="button" class="btn btn-secondary" id="pilotClear" disabled>پاک کردن نسخه‌های محلی</button>
+            </div>
+            <p id="pilotReviewStatus" role="status">هنوز نسخه‌ای ذخیره نشده است.</p>
+            <div id="pilotReviewDetails" class="pilot-review-details" hidden>
+              <label for="pilotVersions">انتخاب نسخه‌ی ذخیره‌شده</label>
+              <select id="pilotVersions"></select>
+              <p id="pilotSnapshot"></p>
+              <p id="pilotVersionDiff"></p>
+              <label for="pilotReviewNote">یادداشت بازبینی (برای تأیید یا بازگشت الزامی)</label>
+              <textarea id="pilotReviewNote" maxlength="240" rows="2"></textarea>
+              <div class="pilot-actions">
+                <button type="button" class="btn btn-secondary" data-pilot-review="submitted">ارسال برای بازبینی</button>
+                <button type="button" class="btn btn-secondary" data-pilot-review="approved">تأیید آزمایشی</button>
+                <button type="button" class="btn btn-secondary" data-pilot-review="returned">بازگشت برای اصلاح</button>
+              </div>
+              <details>
+                <summary>تاریخچه‌ی وضعیت و یادداشت‌ها</summary>
+                <ul id="pilotReviewHistory"></ul>
+              </details>
+            </div>
+          </div>
         </div>
       </div>
     </div>

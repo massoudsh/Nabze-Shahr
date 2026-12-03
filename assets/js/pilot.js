@@ -1,6 +1,7 @@
 import { formatJalali, formatNumber, formatToman } from "./format.js";
 import { calculatePilot, MODEL_VERSION, TRIP_COST, ZONES } from "./pilot-model.js";
 import { initPilotImport } from "./pilot-import-ui.js";
+import { initPilotReview } from "./pilot-review-ui.js";
 
 const app = document.getElementById("pilotApp");
 const get = (id) => document.getElementById(id);
@@ -55,6 +56,7 @@ if (app) {
     baselines = next;
     render(true);
   });
+  initPilotReview(get, scenario);
   render();
   app.hidden = false;
   get("pilotLoading").hidden = true;
