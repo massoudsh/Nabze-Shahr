@@ -1,5 +1,6 @@
 import { formatJalali, formatNumber, formatToman } from "./format.js";
 import { calculatePilot, MODEL_VERSION, TRIP_COST, ZONES } from "./pilot-model.js";
+import { initPilotImport } from "./pilot-import-ui.js";
 
 const app = document.getElementById("pilotApp");
 const get = (id) => document.getElementById(id);
@@ -10,9 +11,11 @@ if (app) {
   const zones = [...app.querySelectorAll("[data-pilot-zone]")];
   const trips = get("pilotTrips");
   let zone = "center";
+  let baselines = {};
+  const scenario = () => ({ ...calculatePilot(zone, Number(trips.value), baselines[zone]), imported: Object.hasOwn(baselines, zone) });
 
   function render(announce = false) {
-    const result = calculatePilot(zone, Number(trips.value));
+    const result = scenario();
     const name = ZONES[zone].name;
     zones.forEach((button) => {
       button.setAttribute("aria-pressed", String(button.dataset.pilotZone === zone));
@@ -20,7 +23,8 @@ if (app) {
     trips.setAttribute("aria-valuetext", `${formatNumber(result.trips)} سرویس اضافه`);
     set("pilotTripCount", formatNumber(result.trips));
     set("pilotTableCaption", `مقایسه‌ی وضعیت پایه و پیشنهادی · محدوده‌ی ${name}`);
-    set("pilotBriefContext", `${formatJalali(new Date())} · محدوده‌ی ${name} · ${formatNumber(result.trips)} سرویس اضافه · داده‌ی ساختگی`);
+    const source = result.imported ? "خط پایه‌ی واردشده از فایل محلی" : "خط پایه‌ی ساختگی";
+    set("pilotBriefContext", `${formatJalali(new Date())} · محدوده‌ی ${name} · ${formatNumber(result.trips)} سرویس اضافه · ${source}`);
     set("pilotBaseTime", decimal(result.minutes));
     set("pilotProposedTime", decimal(result.proposed));
     set("pilotTimeChange", decimal(result.change));
@@ -47,6 +51,10 @@ if (app) {
     }
   });
   window.addEventListener("afterprint", () => document.body.classList.remove("pilot-printing"));
+  initPilotImport(get, (next) => {
+    baselines = next;
+    render(true);
+  });
   render();
   app.hidden = false;
   get("pilotLoading").hidden = true;

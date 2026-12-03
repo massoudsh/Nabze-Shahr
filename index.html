@@ -324,7 +324,35 @@
             <p id="pilotImpactStatus" class="sr-only" role="status"></p>
           </div>
         </div>
-        <div id="pilotExtensions" class="pilot-grid" hidden></div>
+        <div class="pilot-grid">
+          <div class="pilot-card">
+            <h3>۳. پیش‌نمایش داده‌ی محلی</h3>
+            <p id="pilotImportHint">CSV با جداکننده‌ی ویرگول یا GeoJSON با ساختار FeatureCollection، حداکثر ۱۲۸ کیلوبایت. فایل به سرور فرستاده نمی‌شود. فقط داده‌ی غیرحساس انتخاب کنید.</p>
+            <p>کد محدوده باید یکی از <bdi>west</bdi>، <bdi>center</bdi> یا <bdi>east</bdi> باشد. در GeoJSON فقط ویژگی‌های هر عارضه خوانده می‌شود، نه هندسه.</p>
+            <p><a href="assets/data/pilot-template.csv" download>دریافت الگوی CSV</a> · <a href="assets/data/pilot-template.geojson" download>دریافت الگوی GeoJSON</a></p>
+            <label for="pilotFile">انتخاب فایل برای پیش‌نمایش</label>
+            <input id="pilotFile" type="file" accept=".csv,.geojson,.json" aria-describedby="pilotImportHint">
+            <div class="pilot-mapping" id="pilotMapping" hidden>
+              <label for="pilotMapZone">ستون کد محدوده</label><select id="pilotMapZone"></select>
+              <label for="pilotMapMinutes">ستون میانگین زمان سفر (دقیقه)</label><select id="pilotMapMinutes"></select>
+              <label for="pilotMapRiders">ستون تعداد مسافر در اوج</label><select id="pilotMapRiders"></select>
+            </div>
+            <p id="pilotImportStatus" role="status">هنوز فایلی انتخاب نشده است.</p>
+            <table id="pilotImportTable" class="pilot-table" hidden>
+              <caption>ردیف‌های قابل اعمال</caption>
+              <thead><tr><th scope="col">محدوده</th><th scope="col">زمان (دقیقه)</th><th scope="col">مسافر</th></tr></thead>
+              <tbody id="pilotImportRows"></tbody>
+            </table>
+            <details id="pilotRejected" hidden>
+              <summary>ردیف‌های ردشده</summary>
+              <ul id="pilotErrors"></ul>
+            </details>
+            <div class="pilot-actions">
+              <button type="button" class="btn btn-secondary" id="pilotApply" disabled>اعمال ردیف‌های معتبر</button>
+              <button type="button" class="btn btn-secondary" id="pilotReset" disabled>بازگشت به داده‌ی نمونه</button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
