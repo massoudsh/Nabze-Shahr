@@ -1,0 +1,8 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    { "type": "Feature", "geometry": null, "properties": { "zone": "west", "minutes": 30, "riders": 260 } },
+    { "type": "Feature", "geometry": null, "properties": { "zone": "center", "minutes": 25, "riders": 400 } },
+    { "type": "Feature", "geometry": null, "properties": { "zone": "east", "minutes": 29, "riders": 320 } }
+  ]
+}

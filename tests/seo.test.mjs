@@ -58,7 +58,8 @@ test("every JSON-LD block parses as JSON", () => {
 });
 
 test("FAQ structured data mirrors the visible FAQ text exactly", () => {
-  const visible = [...html.matchAll(/<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>/g)].map(
+  const faq = html.match(/<section\b[^>]*\bid="faq"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
+  const visible = [...faq.matchAll(/<summary>([\s\S]*?)<\/summary>\s*<p>([\s\S]*?)<\/p>/g)].map(
     ([, question, answer]) => ({ question: question.trim(), answer: answer.trim() })
   );
   assert.ok(visible.length > 0, "expected visible FAQ items");

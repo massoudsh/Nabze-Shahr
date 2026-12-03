@@ -71,7 +71,7 @@ test("the period selector exposes pressed-toggle semantics", () => {
   for (const [tag] of buttons) {
     assert.match(tag, /aria-pressed="(true|false)"/);
   }
-  assert.equal((html.match(/aria-pressed="true"/g) ?? []).length, 1);
+  assert.equal(buttons.filter(([tag]) => tag.includes('aria-pressed="true"')).length, 1);
 });
 
 test("the scenario radiogroup has a roving tabindex", () => {

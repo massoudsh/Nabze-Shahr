@@ -550,6 +550,47 @@ button, input { font: inherit; }
   .footer-inner { align-items: flex-start; flex-direction: column; }
 }
 
+/* Guided decision workshop */
+.pilot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px; }
+.pilot-grid + .pilot-grid { margin-top: 16px; }
+#pilotApp [hidden], #pilotApp[hidden] { display: none; }
+.pilot-card { min-width: 0; padding: clamp(14px, 3vw, 24px); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); }
+.pilot-card > * + *, #pilotBrief > * + * { margin-top: 10px; }
+.pilot-card p, .pilot-card small { color: var(--text-muted); overflow-wrap: anywhere; }
+.pilot-card label, .pilot-card small { display: block; }
+.pilot-card input[type="range"] { width: 100%; accent-color: var(--accent); }
+.pilot-map { display: grid; direction: ltr; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 28px 8px; background: linear-gradient(transparent 46%, var(--border-strong) 46% 54%, transparent 54%), var(--bg-soft); border-radius: var(--radius-sm); }
+.pilot-map button, .pilot-card select, .pilot-card input:not([type="range"]), .pilot-card textarea { min-height: 44px; padding: 6px 10px; border: 1px solid var(--border-strong); border-radius: var(--radius-sm); background: var(--surface-raised); color: var(--text); font: inherit; }
+.pilot-map button { cursor: pointer; }
+.pilot-map button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); font-weight: 700; }
+.pilot-card select, .pilot-card input:not([type="range"]), .pilot-card textarea { max-width: 100%; color-scheme: dark; }
+.pilot-card textarea { width: 100%; }
+.pilot-card :disabled { opacity: .65; cursor: not-allowed; }
+.pilot-card ul { padding-inline-start: 20px; overflow-wrap: anywhere; }
+.pilot-table { width: 100%; border-collapse: collapse; text-align: start; font-size: .85rem; }
+.pilot-table caption { color: var(--text-muted); text-align: start; }
+.pilot-table th, .pilot-table td { border-bottom: 1px solid var(--border-strong); padding: 5px 3px; text-align: start; }
+.pilot-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.pilot-mapping, .pilot-review-details { display: grid; gap: 8px; }
+.pilot-card a { color: var(--accent-strong); text-decoration: underline; }
+.pilot-card summary { cursor: pointer; }
+.pilot-mapping select { width: 100%; }
+
+@media print {
+  body.pilot-printing { background: white; color: black; overflow: visible; }
+  body.pilot-printing::before,
+  .pilot-printing > :not(main),
+  .pilot-printing main > :not(#decision-pilot),
+  .pilot-printing #decision-pilot > .container > :not(#pilotApp),
+  .pilot-printing #pilotApp > :not(.pilot-grid:first-child),
+  .pilot-printing .pilot-grid:first-child > :not(.pilot-card:nth-child(2)),
+  .pilot-printing .pilot-grid:first-child > .pilot-card:nth-child(2) > :not(#pilotBrief) { display: none; }
+  .pilot-printing #decision-pilot, .pilot-printing #decision-pilot .container, .pilot-printing .pilot-card { margin: 0; padding: 0; border: 0; background: transparent; }
+  .pilot-printing .pilot-grid:first-child { display: block; }
+  .pilot-printing #pilotBrief :is(p, caption) { color: black; }
+  .pilot-printing .pilot-table { break-inside: avoid; }
+}
+
 /* Respect the OS motion preference: no drawing, no transitions, no smooth scroll. */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
