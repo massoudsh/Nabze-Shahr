@@ -38,6 +38,24 @@ test("nginx proxies the API on the same origin", () => {
   assert.match(nginx, /client_max_body_size 16k;/);
 });
 
+test("compiled passwords come from .env and the error explains how to create it", () => {
+  // Every required password must point at the setup script, otherwise a first
+  // `docker compose up` fails with a bare "variable is missing".
+  const required = [...compose.matchAll(/\?([^}"}]*)\}/g)].map(([, hint]) => hint);
+  assert.ok(required.length >= 2);
+  for (const hint of required) assert.match(hint, /scripts\/init-env\.sh/);
+});
+
+test("the env setup script creates a private .env and never overwrites one", () => {
+  const script = read("scripts/init-env.sh");
+  assert.match(script, /^#!\/bin\/sh/);
+  assert.match(script, /if \[ -e \.env \]; then/);
+  assert.match(script, /umask 077/);
+  assert.match(script, /chmod 600 \.env/);
+  assert.match(script, /POSTGRES_ADMIN_PASSWORD=/);
+  assert.match(script, /POSTGRES_APP_PASSWORD=/);
+});
+
 test("the API image installs locked production dependencies and runs unprivileged", () => {
   const dockerfile = read("api/Dockerfile");
   assert.match(dockerfile, /npm ci --omit=dev/);
