@@ -5,21 +5,30 @@
 
 ## نقطه اتصال
 
-در `assets/js/script.js` تابع `submitLead(payload)` تنها نقطه‌ی اتصال به backend است.
-پیاده‌سازی پیش‌فرض صرفاً پس از ۴۰۰ میلی‌ثانیه resolve می‌شود و چیزی ارسال نمی‌کند.
+`assets/js/api.js` تنها نقطه‌ی اتصال مرورگر به backend است:
 
-برای اتصال واقعی، فقط بدنه‌ی همان تابع را جایگزین کنید:
+- در بارگذاری صفحه یک بار `GET /api/health` بررسی می‌شود.
+- اگر API پاسخ دهد، فرم با `POST /api/leads` سرنخ را در Postgres ذخیره می‌کند و
+  فقط پاسخ `201` را موفق می‌داند.
+- اگر API در دسترس نباشد (`file://`، میزبانی استاتیک یا قطعی)، رفتار دموی قبلی
+  حفظ می‌شود تا صفحه از کار نیفتد. در این حالت سرنخ جایی ذخیره نمی‌شود.
 
 ```js
-const submitLead = async (payload) => {
-  const response = await fetch("/api/leads", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(payload),
-  });
-  if (!response.ok) throw new Error(`lead failed: ${response.status}`);
-};
+const response = await fetch("/api/leads", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(payload),
+});
+if (!response.ok) throw new Error(`lead failed: ${response.status}`);
 ```
+
+## اعتبارسنجی سمت سرور
+
+`api/validate.mjs` همان قواعد زیر را دوباره اجرا می‌کند؛ بدنه‌ی نامعتبر پیش از
+رسیدن به پایگاه داده با `422` و نام فیلدهای خطادار رد می‌شود. محدودیت‌های بدنه:
+`application/json`، حداکثر ۱۶ کیلوبایت، و ۱۰ درخواست در هر ۱۰ دقیقه برای هر
+مشتری (در حافظه‌ی همان پروسه؛ برای چند نمونه باید به لایه‌ی مشترک منتقل شود).
+`submittedAt` کلاینت ذخیره نمی‌شود؛ زمان ثبت با `now()` پایگاه داده است.
 
 ## شکل داده
 

@@ -1,5 +1,6 @@
 import { formatNumber, formatPercent } from "./format.js";
 import { validateLead } from "./lead.js";
+import { probeBackend, submitLeadToServer } from "./api.js";
 import { loadScenarios, loadDashboard } from "./data.js";
 
 /**
@@ -340,18 +341,19 @@ if (leadForm) {
   const clearErrors = () => Object.keys(fieldMap).forEach((key) => showError(key, ""));
 
   /**
-   * Integration point for a real backend. Replace the body with a `fetch`
-   * call to your endpoint; the contract is documented in docs/lead-payload.md.
+   * Integration point for the backend. The API is probed once: when it is
+   * reachable the lead is stored in Postgres; otherwise the page keeps its
+   * static demo behaviour so it still works on file:// and static hosting.
+   * The contract is documented in docs/lead-payload.md.
    *
    * @param {object} payload
    * @returns {Promise<void>}
    */
-  const submitLead = (payload) =>
-    new Promise((resolve) => {
-      // Default demo adapter: accepts the payload and resolves immediately.
-      void payload;
-      window.setTimeout(resolve, 400);
-    });
+  const backend = probeBackend();
+  const submitLead = async (payload) => {
+    if (await backend) return submitLeadToServer(payload);
+    await new Promise((resolve) => window.setTimeout(resolve, 400));
+  };
 
   const readForm = () => ({
     fullName: document.getElementById("leadName").value,

@@ -1,0 +1,17 @@
+{
+  "name": "nabzshahr-api",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lead intake API for the NabzShahr landing page",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test ../tests/api.test.mjs"
+  },
+  "dependencies": {
+    "pg": "8.23.1"
+  }
+}
